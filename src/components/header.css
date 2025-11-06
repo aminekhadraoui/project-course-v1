@@ -1,0 +1,167 @@
+/* ElectricHeader.css */
+
+/* Main header container with dark blue gradient background */
+.electric-header {
+  background: linear-gradient(135deg, #0a1931 0%, #1a2a4a 50%, #0a1931 100%);
+  color: white;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  border-bottom: 2px solid #00f3ff;
+}
+
+/* Container for header content */
+.header-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Main title styling with electric blue color */
+.main-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  margin: 0 0 1.5rem 0;
+  background: linear-gradient(45deg, #02ccd6, #00b7ffc4, #003585);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: electricGlow 3s ease-in-out infinite;
+  text-shadow: 0 0 30px rgba(0, 242, 255, 0.178);
+}
+
+/* Animation for the electric glow effect on title */
+@keyframes electricGlow {
+  0%, 100% { 
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 20px rgba(0, 243, 255, 0.4));
+  }
+  50% { 
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 30px rgba(0, 104, 255, 0.6));
+  }
+}
+
+/* Subtitle section styling */
+.subtitle-section {
+  margin-bottom: 2rem;
+}
+
+/* Subtitle text styling */
+.subtitle {
+  font-size: 1.3rem;
+  color: #e0f7ff;
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Electric text for the rotating feature tags */
+.electric-text {
+  color: #00f3ff;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+  animation: textPulse 2s ease-in-out infinite;
+  display: inline-block;
+  min-width: 200px;
+  text-align: center;
+}
+
+/* Pulsing animation for electric text */
+@keyframes textPulse {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+/* Animated electric line at the bottom */
+.electric-line {
+  height: 3px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #00f3ff 20%, 
+    #0066ff 50%, 
+    #00f3ff 80%, 
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: lineFlow 2s linear infinite;
+  border-radius: 2px;
+  margin-top: 2rem;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+}
+
+/* Animation for the flowing electric line */
+@keyframes lineFlow {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Container for floating particles */
+.electric-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Individual particle styling */
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #00f3ff;
+  border-radius: 50%;
+  animation: particleFloat 4s ease-in-out infinite;
+  box-shadow: 0 0 10px #00f3ff;
+}
+
+/* Floating animation for particles */
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-100px) scale(1.5);
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.3;
+  }
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+  .electric-header {
+    padding: 3rem 1rem;
+  }
+  
+  .main-title {
+    font-size: 2.2rem;
+  }
+  
+  .subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .electric-text {
+    min-width: 150px;
+    display: block;
+    margin: 0.5rem auto;
+  }
+}
